@@ -1,4 +1,4 @@
-﻿# SpecKit Review: 001-init-storefront-miniapp
+# SpecKit Review: 001-init-storefront-miniapp
 
 **Reviewer**: grok
 **Reviewed at**: 2026-07-23T10:06:54Z
