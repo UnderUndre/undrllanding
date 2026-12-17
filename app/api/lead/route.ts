@@ -35,9 +35,9 @@ function redactedLeadLog(lead: {
   message: string;
   metadata: Record<string, unknown>;
 }): string {
-  // PII hygiene (review F7): email/contact masked, never raw.
+  // PII hygiene (review F7, spec 010 FR-007): email/contact masked, never raw.
   return JSON.stringify({
-    email: maskEmail(lead.email),
+    email: lead.email ? maskEmail(lead.email) : "(none)",
     contact: lead.contact ? "***" : "",
     topic: lead.topic,
     messageLength: lead.message.length,
@@ -69,15 +69,31 @@ async function dispatchTelegram(lead: {
   const contactText = lead.contact || "Not provided";
   const contactDisplay = channelType ? `${contactText} [via ${channelType}]` : contactText;
 
-  const text = [
-    "<b>[NEW LEAD — DUPLEX PROTOCOL]</b>",
-    `<b>Work Email (Trunk):</b> ${escapeHtml(lead.email)}`,
-    `<b>Preferred Channel (Ping):</b> ${escapeHtml(contactDisplay)}`,
-    `<b>Topic:</b> ${escapeHtml(lead.topic)}`,
-    ...metadataLines,
-    "<b>Brief Payload:</b>",
-    escapeHtml(lead.message),
-  ].join("\n");
+  const isPersonalService = lead.topic === "personal-service";
+  const serviceId = lead.metadata?.serviceId ? String(lead.metadata.serviceId) : "general";
+  const district = lead.metadata?.district ? String(lead.metadata.district) : "";
+
+  const text = isPersonalService
+    ? [
+        "<b>[NEW PERSONAL / YEREVAN INQUIRY]</b>",
+        `<b>Service:</b> ${escapeHtml(serviceId)}`,
+        `<b>Contact:</b> ${escapeHtml(contactDisplay)}`,
+        ...(lead.email ? [`<b>Email:</b> ${escapeHtml(lead.email)}`] : []),
+        ...(district ? [`<b>District:</b> ${escapeHtml(district)}`] : []),
+        `<b>Topic:</b> ${escapeHtml(lead.topic)}`,
+        ...metadataLines,
+        "<b>Details:</b>",
+        escapeHtml(lead.message),
+      ].join("\n")
+    : [
+        "<b>[NEW LEAD — DUPLEX PROTOCOL]</b>",
+        `<b>Work Email (Trunk):</b> ${escapeHtml(lead.email)}`,
+        `<b>Preferred Channel (Ping):</b> ${escapeHtml(contactDisplay)}`,
+        `<b>Topic:</b> ${escapeHtml(lead.topic)}`,
+        ...metadataLines,
+        "<b>Brief Payload:</b>",
+        escapeHtml(lead.message),
+      ].join("\n");
 
   const apiRoot = process.env.TELEGRAM_API_ROOT || "https://api.telegram.org";
   try {

@@ -1,0 +1,629 @@
+{
+  "globalOfflineStatus": "available",
+  "sectionBadge": {
+    "ru": "Напрямую со мной · Онлайн и Ереван",
+    "en": "Direct with Andrei · Online & Yerevan",
+    "hy": "Անմիջապես Անդրեյի հետ · Առցանց և Երևան"
+  },
+  "sectionTitle": {
+    "ru": "Личные и локальные услуги",
+    "en": "Personal & Yerevan Services",
+    "hy": "Անձնական և երևանյան ծառայություններ"
+  },
+  "sectionSubtitle": {
+    "ru": "Помимо B2B-инженерии, я лично беру локальные и индивидуальные задачи в Ереване и онлайн: от сайтов и Telegram-ботов до уроков, сборки ПК, доставки на мопеде и перевозок на минивене.",
+    "en": "Alongside B2B engineering, I personally take focused online tasks and hands-on errands in Yerevan: websites and Telegram bots, school tutoring, PC builds, moped delivery, and minivan moving.",
+    "hy": "B2B ինժեներիայից բացի, ես անձամբ կատարում եմ առցանց և տեղական առաջադրանքներ Երևանում՝ կայքեր և Telegram բոտեր, դպրոցական դասեր, ԱՀ հավաքում, առաքում մոպեդով և տեղափոխում մինիվենով։"
+  },
+  "currencyDisclaimer": {
+    "ru": "Расчёты по локальным услугам в Армении — в AMD по текущему курсу (ориентир 1$ ≈ 400 AMD). Для онлайн-услуг возможна оплата по договорённости.",
+    "en": "Local Yerevan settlements are made in AMD at the current rate (approx. 1 USD ≈ 400 AMD). Online tasks can be settled by prior agreement.",
+    "hy": "Հայաստանում տեղական ծառայությունների հաշվարկը կատարվում է դրամով՝ ընթացիկ փոխարժեքով (մոտ 1$ ≈ 400 դրամ)։ Առցանց ծառայությունների համար վճարումը՝ պայմանավորվածությամբ։"
+  },
+  "legalSeparationNote": {
+    "ru": "Разделение контуров: личные и ереванские услуги (Трек 2) оказываются мной в частном порядке с расчётом в AMD и не входят в корпоративные B2B-контракты EU NACE 62.01 / льготного IT-реестра (HO-499-N) / Upwork Escrow (Трек 1).",
+    "en": "Contour separation: Track 2 personal & Yerevan services are provided privately with local AMD settlement and are separate from Track 1 B2B engineering engagements (EU NACE 62.01 / Armenia HO-499-N IT scope / Upwork Escrow).",
+    "hy": "Գործունեության բաժանում․ անձնական և երևանյան ծառայությունները (Track 2) մատուցվում են մասնավոր կարգով՝ տեղական դրամային հաշվարկով և առանձնացված են B2B ինժեներական պայմանագրերից (EU NACE 62.01 / ՀՀ HO-499-N IT ռեեստր / Upwork Escrow)։"
+  },
+  "onlineOnlyNotice": {
+    "ru": "Выезды по Еревану сейчас на паузе — эту услугу пока провожу только онлайн.",
+    "en": "Yerevan in-person visits are currently paused — this service is available online only.",
+    "hy": "Երևանում անձնական այցերը ժամանակավորապես դադարեցված են․ այս ծառայությունը հասանելի է միայն առցանց։"
+  },
+  "services": [
+    {
+      "id": "web-and-tg-bots",
+      "modes": ["online"],
+      "status": "available",
+      "badge": {
+        "ru": "Онлайн · от $100",
+        "en": "Online · from $100",
+        "hy": "Առցանց · $100-ից"
+      },
+      "title": {
+        "ru": "Сайты и Telegram-боты под задачу",
+        "en": "Custom Websites & Telegram Bots",
+        "hy": "Կայքեր և Telegram բոտեր"
+      },
+      "subtitle": {
+        "ru": "Быстрый запуск лендинга, витрины или рабочего Telegram-бота для заявок, уведомлений и мини-процессов без переплаты за агентство.",
+        "en": "Focused launch of a clean landing page or Telegram intake/notification bot without agency overhead.",
+        "hy": "Լենդինգ էջի կամ հայտերի ու ծանուցումների Telegram բոտի արագ գործարկում՝ առանց գործակալության ավելորդ ծախսերի։"
+      },
+      "priceDisplay": "from $100",
+      "amdApprox": "~40,000+ AMD",
+      "durationOrTurnaround": {
+        "ru": "3–7 дней (типовой объём)",
+        "en": "3–7 days (standard scope)",
+        "hy": "3–7 օր (բազային ծավալ)"
+      },
+      "tiers": [
+        {
+          "label": {
+            "ru": "Мини-сайт / лендинг",
+            "en": "1-page landing",
+            "hy": "Մեկ էջանոց լենդինգ"
+          },
+          "priceDisplay": "$100–$180",
+          "amdApprox": "~40,000–72,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Telegram-бот заявок / уведомлений",
+            "en": "Intake / alert TG bot",
+            "hy": "Հայտերի / ծանուցումների TG բոտ"
+          },
+          "priceDisplay": "$100–$200",
+          "amdApprox": "~40,000–80,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Интеграции и кастомная логика",
+            "en": "Custom integrations",
+            "hy": "Անհատական ինտեգրումներ"
+          },
+          "priceDisplay": "$250+",
+          "amdApprox": "от ~100,000 AMD"
+        }
+      ],
+      "inclusions": [
+        {
+          "ru": "1-страничный лендинг по шаблону или лёгкий TG-бот (форма/опросник/уведомления в чат)",
+          "en": "1-page template landing or lightweight TG bot (intake flow & instant chat notifications)",
+          "hy": "1 էջանոց լենդինգ կամ պարզ TG բոտ (հայտերի ընդունում և ծանուցումներ)"
+        },
+        {
+          "ru": "Фиксированная смета и короткое техзадание в переписке до старта",
+          "en": "Fixed quote & short scope checklist agreed before work starts",
+          "hy": "Հստակ գին և կարճ առաջադրանք՝ աշխատանքը սկսելուց առաջ"
+        },
+        {
+          "ru": "1–2 раунда правок и деплой на ваш аккаунт хостинга",
+          "en": "1–2 revision rounds and deploy to your own hosting account",
+          "hy": "1–2 փոփոխության փուլ և տեղադրում ձեր հոսթինգում"
+        }
+      ],
+      "rulesAndLimits": [
+        {
+          "ru": "Порог $100 покрывает 1-страничный лендинг или базовый бот; CRM/платежи/личный кабинет оцениваются отдельно.",
+          "en": "$100 baseline covers a 1-page landing or simple bot; CRM, payments, or multi-role portals are quoted separately.",
+          "hy": "$100 բազային գինը ներառում է 1 էջանոց լենդինգ կամ պարզ բոտ; CRM և վճարային համակարգերը գնահատվում են առանձին։"
+        },
+        {
+          "ru": "Старт после 50% предоплаты; финал и передача доступа — после демонстрации.",
+          "en": "Work begins after 50% prepayment; final handover follows live demo.",
+          "hy": "Աշխատանքը սկսվում է 50% կանխավճարից հետո; վերջնական հանձնումը՝ ցուցադրությունից հետո։"
+        },
+        {
+          "ru": "Домен, VPS/хостинг и платные API оплачиваются напрямую заказчиком. Для корпоративных FOSS-систем — см. Трек 1 выше.",
+          "en": "Domain, VPS/hosting, and paid APIs are billed directly to the client. Need full B2B FOSS systems? See Track 1 above.",
+          "hy": "Դոմեյնը, հոսթինգը և վճարովի API-ները վճարում է պատվիրատուն։ Корպորատիվ համակարգերի համար տեսեք վերևի B2B բաժինը։"
+        }
+      ],
+      "prefillMessage": {
+        "ru": "Привет, Андрей! Нужен сайт или Telegram-бот (от $100). Задача: ",
+        "en": "Hi Andrei! I'd like to discuss a website or Telegram bot (from $100). Scope: ",
+        "hy": "Բարև Անդրեյ, կայք կամ Telegram բոտ է անհրաժեշտ ($100-ից)։ Առաջադրանքը՝ "
+      }
+    },
+    {
+      "id": "school-tutoring",
+      "modes": ["online", "offline_yerevan"],
+      "status": "available",
+      "badge": {
+        "ru": "Онлайн и Ереван · 5–11 кл.",
+        "en": "Online & Yerevan · Grades 5–11",
+        "hy": "Առցանց և Երևան · 5–11 դաս."
+      },
+      "title": {
+        "ru": "Репетиторство по школьным предметам",
+        "en": "School Tutoring (Grades 5–11)",
+        "hy": "Դպրոցական առարկաների մասնավոր դասեր"
+      },
+      "subtitle": {
+        "ru": "Помогаю закрыть пробелы, подтянуть оценки и системно подготовиться к экзаменам. База: математика, физика, информатика, английский + школьная поддержка по другим предметам.",
+        "en": "Closing knowledge gaps, boosting grades, and structured exam prep across core STEM/English and additional school subjects.",
+        "hy": "Բացերի լրացում, առաջադիմության բարձրացում և քննությունների նախապատրաստում 5–11-րդ դասարանների համար։"
+      },
+      "priceDisplay": "$25 / hr",
+      "amdApprox": "~10,000 AMD / ч",
+      "durationOrTurnaround": {
+        "ru": "60 мин урок · 15 мин диагностика бесплатно",
+        "en": "60 min lesson · 15 min free intro",
+        "hy": "60 րոպե դաս · 15 րոպե անվճար ստուգում"
+      },
+      "tiers": [
+        {
+          "label": {
+            "ru": "База и экзамены (Математика, Физика, Информатика, Английский)",
+            "en": "Core & Exams (Math, Physics, CS, English)",
+            "hy": "Հիմնական (Մաթեմատիկա, Ֆիզիկա, Ինֆորմատիկա, Անգլերեն)"
+          },
+          "priceDisplay": "$25 / hr",
+          "amdApprox": "~10,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Школьная программа (Химия, Биология, География, История)",
+            "en": "School Support (Chemistry, Biology, Geography, History)",
+            "hy": "Դպրոցական ծրագիր (Քիմիա, Կենսաբանություն, Աշխարհագրություն, Պատմություն)"
+          },
+          "priceDisplay": "$25 / hr",
+          "amdApprox": "~10,000 AMD"
+        }
+      ],
+      "inclusions": [
+        {
+          "ru": "5–11 классы: профильные математика, физика, информатика (Python/алгоритмы) и английский",
+          "en": "Grades 5–11: core Math, Physics, Computer Science (Python/logic), and English",
+          "hy": "5–11 դաս․՝ մաթեմատիկա, ֆիզիկա, ինֆորմատիկա, անգլերեն"
+        },
+        {
+          "ru": "Поддержка по школьным предметам: химия, биология, география, история",
+          "en": "Additional school curriculum help: Chemistry, Biology, Geography, and History",
+          "hy": "Օգնություն նաև քիմիայից, կենսաբանությունից, աշխարհագրությունից և պատմությունից"
+        },
+        {
+          "ru": "Первое 15-минутное знакомство и проверка уровня — бесплатно",
+          "en": "Free 15-minute intro & level check before your first paid lesson",
+          "hy": "Առաջին 15 րոպեանոց ծանոթությունը և մակարդակի ստուգումը՝ անվճար"
+        }
+      ],
+      "rulesAndLimits": [
+        {
+          "ru": "Перенос или отмена менее чем за 12 часов оплачиваются (50–100% стоимости слота).",
+          "en": "Rescheduling or canceling under 12 hours' notice is billed at 50–100% of the lesson slot.",
+          "hy": "Դասից 12 ժամից պակաս առաջ չեղարկելիս վճարվում է դասի արժեքի 50–100%-ը։"
+        },
+        {
+          "ru": "Занятия с несовершеннолетними (5–11 кл.) согласуются и оплачиваются только с участием родителей/опекунов.",
+          "en": "Booking and payment for minor students (Grades 5–11) require a parent or legal guardian.",
+          "hy": "Անչափահաս աշակերտների դասերի ամրագրումն ու վճարումը կատարվում են միայն ծնողի կամ խնամակալի հետ։"
+        },
+        {
+          "ru": "Офлайн-занятия в Ереване проводятся при выезде в удобный район (+ дорога при дальнем выезде по договорённости).",
+          "en": "In-person Yerevan lessons are available by district agreement.",
+          "hy": "Երևանում առկա դասերը՝ ըստ շրջանի պայմանավորվածության։"
+        }
+      ],
+      "prefillMessage": {
+        "ru": "Привет, Андрей! Хочу записаться на репетиторство ($25/ч). Класс, предмет и формат (онлайн / Ереван): ",
+        "en": "Hi Andrei! I'd like to book school tutoring ($25/hr). Grade, subject & format (online / Yerevan): ",
+        "hy": "Բարև Անդրեյ, ցանկանում եմ գրանցվել մասնավոր դասերի ($25/ժ)։ Դասարանը, առարկան և ձևաչափը (առցանց / Երևան)՝ "
+      }
+    },
+    {
+      "id": "pc-build-diagnostics",
+      "modes": ["online", "offline_yerevan"],
+      "status": "available",
+      "badge": {
+        "ru": "Онлайн и Ереван · $15–$60",
+        "en": "Online & Yerevan · $15–$60",
+        "hy": "Առցանց և Երևան · $15–$60"
+      },
+      "title": {
+        "ru": "Сборка ПК под бюджет и диагностика поломок",
+        "en": "Custom PC Build & Hardware Diagnostics",
+        "hy": "ԱՀ հավաքում բյուջեով և ախտորոշում"
+      },
+      "subtitle": {
+        "ru": "Подбираю сбалансированное железо без переплат, собираю с аккуратным кабель-менеджментом или нахожу причину сбоев/перегрева.",
+        "en": "Balanced part-picking without wasted budget, clean cable-managed assembly, or root-cause troubleshooting.",
+        "hy": "Արդյունավետ համակարգչի ընտրություն ըստ բյուջեի, մաքուր հավաքում կամ խափանման պատճառի արագ հայտնաբերում։"
+      },
+      "priceDisplay": "$15 – $60",
+      "amdApprox": "~6,000 – 24,000 AMD",
+      "durationOrTurnaround": {
+        "ru": "Подбор 24 ч · Сборка 2–4 ч",
+        "en": "Part list 24h · Build 2–4h",
+        "hy": "Ընտրություն 24ժ · Հավաքում 2–4ժ"
+      },
+      "tiers": [
+        {
+          "label": {
+            "ru": "Подбор конфигурации под бюджет (онлайн)",
+            "en": "Part list & compatibility check (online)",
+            "hy": "Կոմպլեկտավորման ընտրություն (առցանց)"
+          },
+          "priceDisplay": "$20–$25",
+          "amdApprox": "~8,000–10,000 AMD",
+          "note": {
+            "ru": "100% засчитывается при заказе сборки",
+            "en": "100% credited toward build",
+            "hy": "100% հաշվանցվում է հավաքման մեջ"
+          }
+        },
+        {
+          "label": {
+            "ru": "Сборка ПК под ключ + BIOS + стресс-тест",
+            "en": "Turnkey build + BIOS + stress test",
+            "hy": "ԱՀ հավաքում + BIOS + թեստ"
+          },
+          "priceDisplay": "$50–$60",
+          "amdApprox": "~20,000–24,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Диагностика неисправности (Ереван)",
+            "en": "Hardware diagnostics (Yerevan)",
+            "hy": "Ախտորոշում (Երևան)"
+          },
+          "priceDisplay": "$15–$20",
+          "amdApprox": "~6,000–8,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Чистка от пыли, термопаста, настройка ОС",
+            "en": "Dust cleaning, thermal paste, OS setup",
+            "hy": "Մաքրում, թերմոպաստա, ՕՀ կարգավորում"
+          },
+          "priceDisplay": "$20–$25",
+          "amdApprox": "~8,000–10,000 AMD"
+        }
+      ],
+      "inclusions": [
+        {
+          "ru": "Проверка совместимости (сокет, длина GPU, мощность БП, воздушный поток) по магазинам Армении",
+          "en": "Compatibility audit (socket, GPU clearance, PSU headroom, airflow) across local & import stores",
+          "hy": "Համատեղելիության ստուգում (սոկետ, GPU չափս, սնուցման բլոկ, հովացում)"
+        },
+        {
+          "ru": "Сборка с кабель-менеджментом, обновлением BIOS и тестами OCCT / FurMark",
+          "en": "Clean assembly, cable management, BIOS tuning, and OCCT / FurMark load testing",
+          "hy": "Մաքուր հավաքում, մալուխների դասավորում, BIOS կարգավորում և սթրես-թեստ"
+        },
+        {
+          "ru": "Диагностика включается в стоимость ремонта при продолжении работ",
+          "en": "Diagnostics fee is waived / credited if repair proceeds",
+          "hy": "Վերանորոգումը շարունակելու դեպքում ախտորոշման գումարը ներառվում է"
+        }
+      ],
+      "rulesAndLimits": [
+        {
+          "ru": "Комплектующие покупает заказчик либо по 100% предоплате с предоставлением чеков магазина.",
+          "en": "Parts are bought by the client directly or via 100% prepayment against store receipts.",
+          "hy": "Պահեստամասերը գնում է պատվիրատուն կամ 100% կանխավճարով՝ խանութի կտրոններով։"
+        },
+        {
+          "ru": "Гарантия на качество сборки и настройки — 14 дней; заводская гарантия на железо остаётся у магазина.",
+          "en": "14-day workmanship guarantee on assembly & tuning; manufacturer warranty remains with the store.",
+          "hy": "Հավաքման աշխատանքի երաշխիք՝ 14 օր; մասերի գործարանային երաշխիքը խանութում է։"
+        },
+        {
+          "ru": "До диагностики/сборки заказчик делает резервную копию важных данных; компонентная пайка BGA/материнских плат не выполняется.",
+          "en": "Please back up critical data before service; board-level BGA micro-soldering is out of scope.",
+          "hy": "Խնդրում ենք պահեստավորել կարևոր տվյալները; մայրական պլատայի բարդ զոդում չի կատարվում։"
+        }
+      ],
+      "prefillMessage": {
+        "ru": "Привет, Андрей! Интересует подбор/сборка или диагностика ПК. Бюджет / симптом и формат (онлайн / Ереван): ",
+        "en": "Hi Andrei! Need PC part selection, build, or diagnostics. Budget / symptom & format (online / Yerevan): ",
+        "hy": "Բարև Անդրեյ, անհրաժեշտ է ԱՀ ընտրություն/հավաքում կամ ախտորոշում։ Բյուջեն կամ խնդիրը՝ "
+      }
+    },
+    {
+      "id": "shawarma-masterclass",
+      "modes": ["offline_yerevan"],
+      "status": "available",
+      "badge": {
+        "ru": "Ереван · 45–60 мин",
+        "en": "Yerevan · 45–60 min",
+        "hy": "Երևան · 45–60 րոպե"
+      },
+      "title": {
+        "ru": "Мастер-класс по приготовлению шаурмы",
+        "en": "Home Shawarma Masterclass (45–60 min)",
+        "hy": "Շաուրմայի պատրաստման վարպետաց դաս"
+      },
+      "subtitle": {
+        "ru": "Приезжаю к вам домой в Ереване и за 45–60 минут ставлю технику сочной шаурмы: маринад, правильный соус, прожарка, плотная скрутка и хруст.",
+        "en": "Hands-on 45–60 min session at your kitchen in Yerevan: marinade, sauce balance, sear, tight wrap, and crisp finish.",
+        "hy": "Գործնական դաս 45–60 րոպե ձեր խոհանոցում (Երևան)․ մարինադ, սոուսներ, տապակում և ճիշտ փաթաթում։"
+      },
+      "priceDisplay": "$25 – $35",
+      "amdApprox": "~10,000 – 14,000 AMD",
+      "durationOrTurnaround": {
+        "ru": "45–60 мин · у вас на кухне",
+        "en": "45–60 min · at your kitchen",
+        "hy": "45–60 րոպե · ձեր խոհանոցում"
+      },
+      "tiers": [
+        {
+          "label": {
+            "ru": "Базовый (1–2 чел., продукты по списку ваши)",
+            "en": "Base (1–2 ppl, your groceries from checklist)",
+            "hy": "Բազային (1–2 անձ, մթերքը ձեր ցանկով)"
+          },
+          "priceDisplay": "$25",
+          "amdApprox": "~10,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Под ключ (1–2 чел., привожу всё на 4 больших шаурмы)",
+            "en": "Turnkey (1–2 ppl, ingredients for 4 shawarmas included)",
+            "hy": "Ամբողջական (1–2 անձ, 4 մեծ շաուրմայի մթերքը բերում եմ)"
+          },
+          "priceDisplay": "$35",
+          "amdApprox": "~14,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Дополнительный участник (3+ чел.)",
+            "en": "Extra participant (3+ ppl)",
+            "hy": "Լրացուցիչ մասնակից (3+ անձ)"
+          },
+          "priceDisplay": "+$10 / чел.",
+          "amdApprox": "+4,000 AMD"
+        }
+      ],
+      "inclusions": [
+        {
+          "ru": "Базовый тариф ($25): список покупок за 24 ч на 4–6 шаурм (~4,000–5,500 AMD) + 45–60 мин практики у вас",
+          "en": "Base tier ($25): 24h shopping checklist for 4–6 shawarmas (~4,000–5,500 AMD) + 45–60 min hands-on coaching",
+          "hy": "Բազային ($25)․ գնումների ցանկ 24 ժամ առաջ և 45–60 րոպե գործնական դաս"
+        },
+        {
+          "ru": "Под ключ ($35): сам покупаю и привожу на мопеде свежие продукты на 4 сытных шаурмы (~6,000 AMD экв. готовых)",
+          "en": "Turnkey ($35): I bring fresh ingredients by moped for 4 hearty shawarmas (~6,000 AMD street value)",
+          "hy": "Ամբողջական ($35)․ մոպեդով բերում եմ թարմ մթերք 4 մեծ շաուրմայի համար"
+        },
+        {
+          "ru": "Секрет фирменного чесночно-йогуртового соуса и сборки без разрывов лаваша",
+          "en": "Signature garlic-yogurt sauce recipe and tear-free lavash wrapping technique",
+          "hy": "Հատուկ սոուսի բաղադրատոմս և լավաշի ճիշտ փաթաթման տեխնիկա"
+        }
+      ],
+      "rulesAndLimits": [
+        {
+          "ru": "Частный кулинарный урок для дома/компании — не является кейтерингом или ресторанной доставкой.",
+          "en": "Private home culinary workshop — not commercial catering or restaurant delivery.",
+          "hy": "Մասնավոր խոհարարական դաս է՝ ոչ թե քեյթերինգ կամ ռեստորանային առաքում։"
+        },
+        {
+          "ru": "Обязательно сообщите об аллергиях и ограничениях (молочка, орехи, специи, свинина/курица) до закупки.",
+          "en": "Confirm any allergies or dietary restrictions (dairy, spices, meat choice) prior to shopping.",
+          "hy": "Նախապես տեղեկացրեք ալերգիաների կամ սննդային սահմանափակումների մասին։"
+        },
+        {
+          "ru": "У вас дома должна быть рабочая плита/гриль, сковорода, нож и разделочная доска.",
+          "en": "Your kitchen needs a working stove/grill, pan, knife, and cutting board.",
+          "hy": "Ձեր խոհանոցում պետք է լինեն աշխատող սալօջախ, թավա, դանակ և կտրատելու տախտակ։"
+        }
+      ],
+      "prefillMessage": {
+        "ru": "Привет, Андрей! Хочу мастер-класс по шаурме в Ереване (45–60 мин). Тариф ($25 базовый / $35 под ключ), район и кол-во человек: ",
+        "en": "Hi Andrei! Booking the 45–60 min Shawarma Masterclass in Yerevan. Tier ($25 base / $35 turnkey), district & group size: ",
+        "hy": "Բարև Անդրեյ, ցանկանում եմ Շաուրմայի վարպետաց դաս Երևանում։ Սակագինը ($25 կամ $35), թաղամասը և մարդկանց քանակը՝ "
+      }
+    },
+    {
+      "id": "moped-grocery-courier",
+      "modes": ["offline_yerevan"],
+      "status": "available",
+      "badge": {
+        "ru": "Ереван · Мопед",
+        "en": "Yerevan · Moped",
+        "hy": "Երևան · Մոպեդ"
+      },
+      "title": {
+        "ru": "Курьерская доставка продуктов на мопеде",
+        "en": "Moped Grocery & Store Courier",
+        "hy": "Մթերքի և գնումների առաքում մոպեդով"
+      },
+      "subtitle": {
+        "ru": "Быстрая покупка по вашему списку в супермаркетах, аптеках или на рынке и доставка по Еревану в объезд пробок.",
+        "en": "Fast grocery, pharmacy, or market shopping from your list and Yerevan delivery bypassing traffic.",
+        "hy": "Արագ գնումներ սուպերմարկետներից, դեղատներից կամ շուկայից և առաքում Երևանում՝ առանց խցանումների։"
+      },
+      "priceDisplay": "$8 – $10 base",
+      "amdApprox": "~3,200 – 4,000 AMD",
+      "durationOrTurnaround": {
+        "ru": "30–60 мин по городу",
+        "en": "30–60 min within Yerevan",
+        "hy": "30–60 րոպե Երևանում"
+      },
+      "tiers": [
+        {
+          "label": {
+            "ru": "База (1 магазин, ≤10 кг, ≤1 ч, Ереван)",
+            "en": "Base (1 store, ≤10 kg, ≤1 hr, Yerevan)",
+            "hy": "Բազա (1 խանութ, ≤10 կգ, ≤1 ժ, Երևան)"
+          },
+          "priceDisplay": "$8–$10",
+          "amdApprox": "~3,200–4,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Дополнительная точка по пути",
+            "en": "Extra store stop",
+            "hy": "Լրացուցիչ խանութ"
+          },
+          "priceDisplay": "+$4",
+          "amdApprox": "+1,600 AMD"
+        },
+        {
+          "label": {
+            "ru": "Большой список (15+ поз.) или очередь >15 мин",
+            "en": "15+ items or >15 min queue",
+            "hy": "15+ ապրանք կամ >15 րոպե հերթ"
+          },
+          "priceDisplay": "+$5",
+          "amdApprox": "+2,000 AMD"
+        },
+        {
+          "label": {
+            "ru": "Пригород Еревана",
+            "en": "Yerevan suburbs",
+            "hy": "Երևանի արվարձաններ"
+          },
+          "priceDisplay": "+$4–$5",
+          "amdApprox": "+1,600–2,000 AMD"
+        }
+      ],
+      "inclusions": [
+        {
+          "ru": "Чёткий сбор по фото/списку в SAS, Yerevan City, Carrefour, аптеках и фермерских точках",
+          "en": "Careful shopping per your list/photos at SAS, Yerevan City, Carrefour, pharmacies, or markets",
+          "hy": "Ճշգրիտ գնումներ ձեր ցանկով սուպերմարկետներից, դեղատներից կամ շուկայից"
+        },
+        {
+          "ru": "Фото чека и всех позиций перед выездом",
+          "en": "Photo of store receipt and items before dispatch",
+          "hy": "Կտրոնի և ապրանքների լուսանկարը մեկնելուց առաջ"
+        },
+        {
+          "ru": "Доставка до двери квартиры/подъезда",
+          "en": "Door-to-door handoff at your building or apartment",
+          "hy": "Առաքում մինչև բնակարանի դուռ"
+        }
+      ],
+      "rulesAndLimits": [
+        {
+          "ru": "Сами продукты оплачиваются отдельно строго по чеку (при чеке свыше $15–$20 / ~8,000 AMD — 100% предоплата корзины перед выкупом).",
+          "en": "Groceries are paid separately strictly by receipt (baskets over $15–$20 / ~8,000 AMD require 100% prepayment before checkout).",
+          "hy": "Ապրանքները վճարվում են առանձին՝ ըստ կտրոնի ($15–$20-ից բարձր գնումների դեպքում՝ 100% կանխավճարով)։"
+        },
+        {
+          "ru": "Нет товара — сразу шлю фото замены в Telegram; если за 10 минут нет ответа, позицию пропускаю без штрафа.",
+          "en": "Out-of-stock rule: I send replacement photos on Telegram; if no reply within 10 min, the item is skipped at no extra charge.",
+          "hy": "Ապրանքի բացակայության դեպքում ուղարկում եմ փոխարինման լուսանկար Telegram-ով; 10 րոպեում պատասխան չլինելու դեպքում՝ բաց է թողնվում։"
+        },
+        {
+          "ru": "Лимит мопеда — до 10 кг; при ливне или гололёде заказ переносится или переключается на тариф минивена по согласованию.",
+          "en": "Moped payload cap is 10 kg; heavy rain/ice switches to minivan rate or reschedules by agreement.",
+          "hy": "Մոպեդի առավելագույն բեռը 10 կգ է; ուժեղ անձրևի կամ մերկասառույցի դեպքում տեղափոխվում է մինիվենով կամ այլ ժամի։"
+        }
+      ],
+      "prefillMessage": {
+        "ru": "Привет, Андрей! Нужна доставка продуктов на мопеде в Ереване. Район, магазин и примерный список/вес: ",
+        "en": "Hi Andrei! Need moped grocery courier in Yerevan. District, store & approximate list/weight: ",
+        "hy": "Բարև Անդրեյ, Երևանում մոպեդով մթերքի առաքում է անհրաժեշտ։ Թաղամասը, խանութը և ցանկը՝ "
+      }
+    },
+    {
+      "id": "minivan-moving-loader",
+      "modes": ["offline_yerevan"],
+      "status": "available",
+      "badge": {
+        "ru": "Ереван и пригород · Минивен",
+        "en": "Yerevan & Suburbs · Minivan",
+        "hy": "Երևան և մարզեր · Մինիվեն"
+      },
+      "title": {
+        "ru": "Грузчик и перевозка на личном минивене",
+        "en": "Moving Loader & Personal Minivan",
+        "hy": "Բեռնակիր և տեղափոխում անձնական մինիվենով"
+      },
+      "subtitle": {
+        "ru": "Квартирный мини-переезд, техника, стройматериалы или коробки в просторном минивене с аккуратной погрузкой/выгрузкой.",
+        "en": "Small apartment moves, appliances, hardware supplies, or boxed cargo in my personal minivan with loading help.",
+        "hy": "Փոքր տեղափոխումներ, կենցաղային տեխնիկա կամ արկղեր ընդարձակ մինիվենով՝ խնամքով բարձում-իջեցումով։"
+      },
+      "priceDisplay": "$20 – $25 / 1st hr",
+      "amdApprox": "~8,000 – 10,000 AMD",
+      "durationOrTurnaround": {
+        "ru": "Мин. 1 ч город · От 2 ч пригород",
+        "en": "1h min city · 2h base suburbs",
+        "hy": "Նվազագույնը 1ժ քաղաք · 2ժ արվարձան"
+      },
+      "tiers": [
+        {
+          "label": {
+            "ru": "Город (минивен + 1 грузчик, 1-й час)",
+            "en": "Yerevan City (minivan + loader, 1st hour)",
+            "hy": "Երևան քաղաք (մինիվեն + բեռնակիր, 1-ին ժամ)"
+          },
+          "priceDisplay": "$20–$25",
+          "amdApprox": "~8,000–10,000 AMD",
+          "note": {
+            "ru": "далее $15/ч шагом по 30 мин",
+            "en": "then $15/hr in 30-min steps",
+            "hy": "հաջորդ ժամը $15՝ 30 րոպե քայլով"
+          }
+        },
+        {
+          "label": {
+            "ru": "Дальний выезд / пригород (≥2 ч или >15 км, база 2 ч)",
+            "en": "Suburbs / intercity (≥2h or >15 km, 2h base)",
+            "hy": "Քաղաքից դուրս (≥2ժ կամ >15 կմ, 2ժ բազա)"
+          },
+          "priceDisplay": "$35–$40",
+          "amdApprox": "~14,000–16,000 AMD",
+          "note": {
+            "ru": "+150–200 AMD/км свыше 20 км",
+            "en": "+150–200 AMD/km past 20 km",
+            "hy": "+150–200 դրամ/կմ 20 կմ-ից հետո"
+          }
+        },
+        {
+          "label": {
+            "ru": "Только грузчик (без авто, мин. 1 ч)",
+            "en": "Labor only (no vehicle, 1h min)",
+            "hy": "Միայն բեռնակիր (առանց մեքենայի, նվազ. 1ժ)"
+          },
+          "priceDisplay": "$15 / hr",
+          "amdApprox": "~6,000 AMD / ч"
+        }
+      ],
+      "inclusions": [
+        {
+          "ru": "Вместительный минивен (встают матрасы, комоды, техника, до ~10–15 коробок без заказа грузовой ГАЗели)",
+          "en": "Roomy minivan (fits mattresses, dressers, appliances, and 10–15 boxes without renting a box truck)",
+          "hy": "Ընդարձակ մինիվեն (տեղավորում է ներքնակներ, տեխնիկա, արկղեր)"
+        },
+        {
+          "ru": "Погрузка и разгрузка мной включены в тариф минивена",
+          "en": "Personal loading and unloading included in the minivan rate",
+          "hy": "Բարձումն ու իջեցումը ներառված են սակագնի մեջ"
+        },
+        {
+          "ru": "Доплата без лифта (>25 кг): +$2–$3 (~1,000 AMD) за этаж; ночные выезды (после 21:00): ×1.5",
+          "en": "Stairs w/o elevator (>25 kg): +$2–$3 (~1,000 AMD)/floor; night slots (after 21:00): ×1.5",
+          "hy": "Առանց վերելակի (>25 կգ)՝ +$2–$3/հարկ; գիշերային (21:00-ից հետո)՝ ×1.5"
+        }
+      ],
+      "rulesAndLimits": [
+        {
+          "ru": "Обязательно фото груза в Telegram до выезда + габариты, чтобы убедиться, что всё войдёт в проём минивена.",
+          "en": "Mandatory cargo photo & rough dimensions on Telegram before dispatch so everything fits cleanly in the minivan.",
+          "hy": "Մեկնելուց առաջ պարտադիր է բեռի լուսանկարը և չափսերը Telegram-ով՝ համոզվելու համար, որ տեղավորվում է մինիվենում։"
+        },
+        {
+          "ru": "Безопасный лимит для работы в одиночку — до 45–50 кг на предмет; для пианино/сейфов/холодильников XXL нужен 2-й помощник.",
+          "en": "Solo lifting safety cap is 45–50 kg per item; oversize fridges/safes require a 2nd helper.",
+          "hy": "Մեկ հոգով բարձրացնելու անվտանգ սահմանաչափը 45–50 կգ է; ավելի ծանր իրերի համար պետք է 2-րդ օգնական։"
+        },
+        {
+          "ru": "Хрупкие вещи и стекло упаковывает заказчик заранее; строительный мусор без плотных мешков и крупная сборка мебели — по отдельной договорённости.",
+          "en": "Client pre-packs fragile/glass items; loose construction debris and complex furniture assembly are outside standard scope.",
+          "hy": "Փխրուն իրերը և ապակին պատվիրատուն նախապես փաթեթավորում է; շինարարական աղբը բաց պարկերով չի տեղափոխվում։"
+        }
+      ],
+      "prefillMessage": {
+        "ru": "Привет, Андрей! Нужна перевозка на минивене / грузчик. Откуда → куда, что везём (пришлю фото), этажи и лифт: ",
+        "en": "Hi Andrei! Need minivan transport / loader in Yerevan. From → to, cargo (will send photo), floors & elevator: ",
+        "hy": "Բարև Անդրեյ, մինիվենով տեղափոխում / բեռնակիր է անհրաժեշտ։ Երթուղին, բեռը (լուսանկար կուղարկեմ), հարկերը՝ "
+      }
+    }
+  ]
+}

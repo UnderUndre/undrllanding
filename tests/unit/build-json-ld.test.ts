@@ -82,4 +82,26 @@ describe("build-json-ld", () => {
       expect(faq.mainEntity[0].acceptedAnswer.text).toBe("Answer");
     });
   });
+
+  it("WebSite inLanguage maps Armenian hy to hy-AM", () => {
+    const trilingualBrand: ProjectConfig = {
+      ...baseConfig,
+      supportedLocales: ["ru", "en", "hy"],
+    };
+    const site = buildWebSiteJsonLd(trilingualBrand);
+    expect(site.inLanguage).toEqual(["ru-RU", "en-US", "hy-AM"]);
+  });
+
+  it("buildServicesJsonLd emits OfferCatalog with 6 services for underundre and null for undreading", async () => {
+    const { buildServicesJsonLd } = await import("@/lib/seo/build-json-ld");
+    const catalog = buildServicesJsonLd("underundre");
+    expect(catalog).not.toBeNull();
+    expect(catalog!["@type"]).toBe("OfferCatalog");
+    expect(catalog!.itemListElement).toHaveLength(6);
+    const areas = catalog!.itemListElement.map((o) => o.itemOffered.areaServed);
+    expect(areas).toContain("Worldwide");
+    expect(areas).toContain("Yerevan, Armenia");
+
+    expect(buildServicesJsonLd("undreading")).toBeNull();
+  });
 });

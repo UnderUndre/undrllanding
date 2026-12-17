@@ -888,7 +888,268 @@ export const underundreCopy: Record<"ru" | "en", UnderundreCopy> = {
   },
 };
 
+export interface PersonalHubCopy {
+  heroJumpLink: string;
+  servicesSection: {
+    filterAriaLabel: string;
+    filterAll: string;
+    filterOnline: string;
+    filterOffline: string;
+    tiersLabel: string;
+    inclusionsLabel: string;
+    rulesToggleLabel: string;
+    telegramCta: string;
+    whatsappCta: string;
+    quickRequestCta: string;
+    statusPaused: string;
+    statusBusy: string;
+    pausedActionNotice: string;
+  };
+  contactTabs: {
+    tabListLabel: string;
+    tabB2B: string;
+    tabPersonal: string;
+    personalIntro: string;
+    serviceLabel: string;
+    channelLabel: string;
+    contactLabel: string;
+    contactPlaceholders: {
+      telegram: string;
+      whatsapp: string;
+      phone: string;
+      email: string;
+    };
+    emailOptionalLabel: string;
+    emailOptionalPlaceholder: string;
+    districtLabel: string;
+    districtPlaceholder: string;
+    detailsLabel: string;
+    detailsPlaceholder: string;
+    submitBtn: string;
+    submittingBtn: string;
+    thankYouTitle: string;
+    thankYouDesc: string;
+    sendAnotherBtn: string;
+    errorContactMin: string;
+    errorSubmitFailed: string;
+    serviceOptions: Record<
+      | "web-and-tg-bots"
+      | "school-tutoring"
+      | "pc-build-diagnostics"
+      | "shawarma-masterclass"
+      | "moped-grocery-courier"
+      | "minivan-moving-loader",
+      string
+    >;
+    channels: {
+      telegram: string;
+      whatsapp: string;
+      phone: string;
+      email: string;
+    };
+  };
+}
+
+export const personalHubCopy: Record<"ru" | "en" | "hy", PersonalHubCopy> = {
+  ru: {
+    heroJumpLink: "Личные и ереванские услуги (сайты, репетитор, ПК, доставка, минивен) ↓",
+    servicesSection: {
+      filterAriaLabel: "Фильтр формата услуг",
+      filterAll: "Все услуги (6)",
+      filterOnline: "Онлайн (3)",
+      filterOffline: "Ереван оффлайн (5)",
+      tiersLabel: "Тарифы",
+      inclusionsLabel: "Что входит",
+      rulesToggleLabel: "Правила, сроки и ограничения",
+      telegramCta: "Telegram →",
+      whatsappCta: "WhatsApp →",
+      quickRequestCta: "Оставить заявку на сайте",
+      statusPaused: "На паузе",
+      statusBusy: "Слоты ограничены",
+      pausedActionNotice: "Приём по этой услуге временно на паузе",
+    },
+    contactTabs: {
+      tabListLabel: "Тип заявки",
+      tabB2B: "B2B-инженерия ($350 аудит)",
+      tabPersonal: "Личные и ереванские услуги",
+      personalIntro:
+        "Короткая форма для личных задач и выездов по Еревану. Email не обязателен — достаточно Telegram, WhatsApp или телефона.",
+      serviceLabel: "Какая услуга нужна *",
+      channelLabel: "Куда ответить *",
+      contactLabel: "Ваш контакт (Telegram / WhatsApp / телефон) *",
+      contactPlaceholders: {
+        telegram: "@username",
+        whatsapp: "+374 XX XXX XXX",
+        phone: "+374 XX XXX XXX",
+        email: "you@example.com",
+      },
+      emailOptionalLabel: "Email (опционально)",
+      emailOptionalPlaceholder: "you@example.com",
+      districtLabel: "Район Еревана или маршрут (для выезда)",
+      districtPlaceholder: "Например: Центр, Комитас, Давташен или адрес откуда → куда",
+      detailsLabel: "Детали задачи *",
+      detailsPlaceholder:
+        "Опишите задачу, желаемое время, класс/предмет, список покупок или габариты груза...",
+      submitBtn: "Отправить личную заявку →",
+      submittingBtn: "Отправляю...",
+      thankYouTitle: "Заявка принята",
+      thankYouDesc:
+        "Я получил ваш запрос и отвечу в выбранный контакт в ближайшее время.",
+      sendAnotherBtn: "Отправить ещё одну заявку",
+      errorContactMin: "Укажите контакт минимум из 3 символов (Telegram, телефон или email).",
+      errorSubmitFailed: "Не удалось отправить заявку. Попробуйте написать в мессенджер ниже.",
+      serviceOptions: {
+        "web-and-tg-bots": "Сайты и Telegram-боты (от $100)",
+        "school-tutoring": "Репетиторство по школьным предметам ($25/ч)",
+        "pc-build-diagnostics": "Сборка ПК и диагностика ($15–$60)",
+        "shawarma-masterclass": "Мастер-класс по шаурме ($25 / $35)",
+        "moped-grocery-courier": "Доставка продуктов на мопеде ($8–$10)",
+        "minivan-moving-loader": "Грузчик и минивен ($20–$25/1-й ч)",
+      },
+      channels: {
+        telegram: "Telegram",
+        whatsapp: "WhatsApp",
+        phone: "Телефон",
+        email: "Email",
+      },
+    },
+  },
+  en: {
+    heroJumpLink: "Personal & Yerevan Services (Web/Bots, Tutoring, PC, Courier, Minivan) ↓",
+    servicesSection: {
+      filterAriaLabel: "Filter services by delivery mode",
+      filterAll: "All Services (6)",
+      filterOnline: "Online (3)",
+      filterOffline: "Yerevan Offline (5)",
+      tiersLabel: "Rates & Tiers",
+      inclusionsLabel: "Included",
+      rulesToggleLabel: "Rules, limits & edge cases",
+      telegramCta: "Telegram →",
+      whatsappCta: "WhatsApp →",
+      quickRequestCta: "Quick request on site",
+      statusPaused: "Paused",
+      statusBusy: "Limited slots",
+      pausedActionNotice: "Bookings for this service are temporarily paused",
+    },
+    contactTabs: {
+      tabListLabel: "Inquiry track",
+      tabB2B: "B2B Engineering ($350 Audit)",
+      tabPersonal: "Personal & Yerevan Services",
+      personalIntro:
+        "Fast form for individual tasks and local Yerevan errands. Email is optional — Telegram, WhatsApp, or phone is enough.",
+      serviceLabel: "Select service *",
+      channelLabel: "Preferred reply channel *",
+      contactLabel: "Your contact handle or phone *",
+      contactPlaceholders: {
+        telegram: "@username",
+        whatsapp: "+374 XX XXX XXX",
+        phone: "+374 XX XXX XXX",
+        email: "you@example.com",
+      },
+      emailOptionalLabel: "Email (optional)",
+      emailOptionalPlaceholder: "you@example.com",
+      districtLabel: "Yerevan district / route (for local visits)",
+      districtPlaceholder: "e.g. Kentron, Arabkir, Komitas, or pickup → dropoff",
+      detailsLabel: "Task details *",
+      detailsPlaceholder:
+        "Describe your request, preferred timing, school grade/subject, grocery list, or cargo photo notes...",
+      submitBtn: "Send Personal Request →",
+      submittingBtn: "Sending...",
+      thankYouTitle: "Request received",
+      thankYouDesc:
+        "Got your message — I will reply via your chosen contact shortly.",
+      sendAnotherBtn: "Send another request",
+      errorContactMin: "Please enter a contact of at least 3 characters (Telegram, phone, or email).",
+      errorSubmitFailed: "Could not send request. Please reach out directly via messenger below.",
+      serviceOptions: {
+        "web-and-tg-bots": "Websites & Telegram Bots (from $100)",
+        "school-tutoring": "School Tutoring ($25/hr)",
+        "pc-build-diagnostics": "PC Build & Diagnostics ($15–$60)",
+        "shawarma-masterclass": "Shawarma Masterclass ($25 / $35)",
+        "moped-grocery-courier": "Moped Grocery Courier ($8–$10 base)",
+        "minivan-moving-loader": "Minivan Moving & Loader ($20–$25 1st hr)",
+      },
+      channels: {
+        telegram: "Telegram",
+        whatsapp: "WhatsApp",
+        phone: "Phone",
+        email: "Email",
+      },
+    },
+  },
+  hy: {
+    heroJumpLink: "Անձնական և երևանյան ծառայություններ (կայքեր, դասեր, ԱՀ, առաքում, մինիվեն) ↓",
+    servicesSection: {
+      filterAriaLabel: "Ֆիլտրել ծառայությունները",
+      filterAll: "Բոլորը (6)",
+      filterOnline: "Առցանց (3)",
+      filterOffline: "Երևան (5)",
+      tiersLabel: "Սակագներ",
+      inclusionsLabel: "Ինչ է ներառված",
+      rulesToggleLabel: "Կանոններ և սահմանափակումներ",
+      telegramCta: "Telegram →",
+      whatsappCta: "WhatsApp →",
+      quickRequestCta: "Արագ հայտ կայքում",
+      statusPaused: "Դադարեցված է",
+      statusBusy: "Սահմանափակ տեղեր",
+      pausedActionNotice: "Այս ծառայության ընդունումը ժամանակավորապես դադարեցված է",
+    },
+    contactTabs: {
+      tabListLabel: "Հայտի տեսակ",
+      tabB2B: "B2B ինժեներիա ($350 աուդիտ)",
+      tabPersonal: "Անձնական և երևանյան ծառայություններ",
+      personalIntro:
+        "Կարճ հայտ անհատական առաջադրանքների և Երևանում այցերի համար։ Email-ը պարտադիր չէ — բավական է Telegram, WhatsApp կամ հեռախոսահամար։",
+      serviceLabel: "Ընտրեք ծառայությունը *",
+      channelLabel: "Կապի եղանակ *",
+      contactLabel: "Ձեր կոնտակտը (Telegram / WhatsApp / հեռ.) *",
+      contactPlaceholders: {
+        telegram: "@username",
+        whatsapp: "+374 XX XXX XXX",
+        phone: "+374 XX XXX XXX",
+        email: "you@example.com",
+      },
+      emailOptionalLabel: "Email (ըստ ցանկության)",
+      emailOptionalPlaceholder: "you@example.com",
+      districtLabel: "Երևանի թաղամասը կամ երթուղին",
+      districtPlaceholder: "Օրինակ՝ Կենտրոն, Արաբկիր, Կոմիտաս կամ հասցե",
+      detailsLabel: "Մանրամասներ *",
+      detailsPlaceholder:
+        "Նկարագրեք առաջադրանքը, նախընտրելի ժամը, առարկան, գնումների ցանկը կամ բեռը...",
+      submitBtn: "Ուղարկել հայտը →",
+      submittingBtn: "Ուղարկվում է...",
+      thankYouTitle: "Հայտը ստացված է",
+      thankYouDesc:
+        "Ձեր հաղորդագրությունը ստացվել է, շուտով կպատասխանեմ նշված կոնտակտով։",
+      sendAnotherBtn: "Ուղարկել ևս մեկ հայտ",
+      errorContactMin: "Խնդրում ենք նշել առնվազն 3 նիշանոց կոնտակտ (Telegram, հեռախոս կամ email):",
+      errorSubmitFailed: "Հայտը չուղարկվեց։ Գրեք ուղիղ մեսենջերով ներքևում։",
+      serviceOptions: {
+        "web-and-tg-bots": "Կայքեր և Telegram բոտեր ($100-ից)",
+        "school-tutoring": "Դպրոցական դասեր ($25/ժ)",
+        "pc-build-diagnostics": "ԱՀ հավաքում և ախտորոշում ($15–$60)",
+        "shawarma-masterclass": "Շաուրմայի վարպետաց դաս ($25 / $35)",
+        "moped-grocery-courier": "Մթերքի առաքում մոպեդով ($8–$10)",
+        "minivan-moving-loader": "Բեռնակիր և մինիվեն ($20–$25)",
+      },
+      channels: {
+        telegram: "Telegram",
+        whatsapp: "WhatsApp",
+        phone: "Հեռախոս",
+        email: "Email",
+      },
+    },
+  },
+};
+
+export function getPersonalHubCopy(lang: Language): PersonalHubCopy {
+  if (lang === "ru" || lang === "en" || lang === "hy") {
+    return personalHubCopy[lang];
+  }
+  return personalHubCopy.en;
+}
+
 export function getUnderundreCopy(lang: Language | "ru" | "en"): UnderundreCopy {
-  if (lang === "uk") return underundreCopy.en;
+  if (lang === "uk" || lang === "hy") return underundreCopy.en;
   return underundreCopy[lang] || underundreCopy.en;
 }

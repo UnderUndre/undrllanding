@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { Language, translations } from "@/lib/i18n";
+import { getActiveProjectConfig } from "@/lib/project-config";
 
 interface LangContextType {
   lang: Language;
@@ -24,7 +25,8 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Spec 005 FR-011: single storage key — legacy "undrlla_lang" removed.
     const saved = localStorage.getItem("app_lang") as Language | null;
-    if (saved === "ru" || saved === "en" || saved === "uk") {
+    const allowed = getActiveProjectConfig().supportedLocales ?? ["ru", "en"];
+    if (saved && allowed.includes(saved)) {
       setLangState(saved);
     }
   }, []);
@@ -35,7 +37,12 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   };
 
   const t = (key: keyof typeof translations["ru"]): string => {
-    return translations[lang][key] || translations["ru"][key] || key;
+    return (
+      translations[lang]?.[key] ||
+      translations["en"]?.[key] ||
+      translations["ru"]?.[key] ||
+      key
+    );
   };
 
   return (
@@ -52,7 +59,8 @@ export function useLang() {
     return {
       lang: "en" as Language,
       setLang: () => {},
-      t: (key: keyof typeof translations["ru"]) => translations["ru"][key] || key,
+      t: (key: keyof typeof translations["ru"]) =>
+        translations["en"]?.[key] || translations["ru"]?.[key] || key,
     };
   }
   return context;

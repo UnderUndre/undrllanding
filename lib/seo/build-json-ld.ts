@@ -1,5 +1,6 @@
 import { getActiveProjectConfig, type ProjectConfig } from "@/lib/project-config";
 import { loadFaqData, loadLegalConfig } from "@/lib/schemas/content-loaders";
+import { loadPersonalServicesData } from "@/lib/schemas/service-loaders";
 
 // Spec 006 FR-006/FR-007: typed JSON-LD builders, brand-agnostic — sourced
 // exclusively from ProjectConfig + data/*.json (FR-011). Pure functions;
@@ -22,7 +23,7 @@ export function buildWebSiteJsonLd(config: ProjectConfig) {
     name: config.name,
     url: `https://${config.domain}`,
     inLanguage: (config.supportedLocales ?? ["ru", "en"]).map(
-      (lang) => ({ ru: "ru-RU", en: "en-US", uk: "uk-UA" })[lang] ?? lang,
+      (lang) => ({ ru: "ru-RU", en: "en-US", uk: "uk-UA", hy: "hy-AM" })[lang] ?? lang,
     ),
     description: config.description,
   };
@@ -66,6 +67,29 @@ export function buildFaqJsonLd(slug: string) {
       acceptedAnswer: {
         "@type": "Answer",
         text: item.answers.map((a) => a.en || a.ru).join(" "),
+      },
+    })),
+  };
+}
+
+export function buildServicesJsonLd(slug: string) {
+  const data = loadPersonalServicesData(slug);
+  if (!data) return null;
+
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@type": "OfferCatalog",
+    name: data.sectionTitle.en,
+    description: data.sectionSubtitle.en,
+    itemListElement: data.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title.en,
+        description: service.subtitle.en,
+        areaServed: service.modes.includes("offline_yerevan")
+          ? "Yerevan, Armenia"
+          : "Worldwide",
       },
     })),
   };

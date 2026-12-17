@@ -5,7 +5,7 @@ import { referralMetadata } from "@/lib/referral";
 import { consumeBridge, type CalculatorTelemetry } from "@/components/calculator/tdabc-calculator";
 import { personaMetadata } from "@/lib/persona";
 import { useLang } from "@/context/lang-context";
-import { getUnderundreCopy } from "../locales";
+import { getPersonalHubCopy, getUnderundreCopy } from "../locales";
 import { getContactChannels } from "@/lib/social-links";
 
 // v20.2b (Duplex Delivery Protocol & Zero Hallucination Gate)
@@ -20,6 +20,14 @@ type TeamSizeType = "1-3" | "4-10" | "11-25" | "25+";
 type TelemetryType = "csv_logs" | "live_screen" | "verbal";
 type RoutineHoursType = "under_5" | "5-15" | "15-30" | "over_30";
 type ChannelType = "telegram" | "whatsapp" | "linkedin" | "email_only";
+type PersonalServiceId =
+  | "web-and-tg-bots"
+  | "school-tutoring"
+  | "pc-build-diagnostics"
+  | "shawarma-masterclass"
+  | "moped-grocery-courier"
+  | "minivan-moving-loader";
+type PersonalChannelType = "telegram" | "whatsapp" | "phone" | "email";
 
 const ODOMETER_RANGES: Record<TeamSizeType, Record<RoutineHoursType, [number, number]>> = {
   "1-3": {
@@ -51,6 +59,26 @@ const ODOMETER_RANGES: Record<TeamSizeType, Record<RoutineHoursType, [number, nu
 export default function CtaUnderundre() {
   const { lang } = useLang();
   const t = getUnderundreCopy(lang).cta;
+  const tabCopy = getPersonalHubCopy(lang).contactTabs;
+  const tabsId = useId();
+
+  const [activeTab, setActiveTab] = useState<"b2b" | "personal">("b2b");
+
+  // Track 2 Personal & Yerevan state
+  const [personalServiceId, setPersonalServiceId] =
+    useState<PersonalServiceId>("web-and-tg-bots");
+  const [personalChannel, setPersonalChannel] =
+    useState<PersonalChannelType>("telegram");
+  const [personalContact, setPersonalContact] = useState("");
+  const [personalEmail, setPersonalEmail] = useState("");
+  const [personalDistrict, setPersonalDistrict] = useState("");
+  const [personalDetails, setPersonalDetails] = useState("");
+  const [personalStatus, setPersonalStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [personalError, setPersonalError] = useState("");
+  const [personalFallback, setPersonalFallback] = useState(false);
+  const personalContactInputRef = useRef<HTMLInputElement | null>(null);
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [fallbackMode, setFallbackMode] = useState(false);
@@ -67,6 +95,24 @@ export default function CtaUnderundre() {
   const [teamSize, setTeamSize] = useState<TeamSizeType>("4-10");
   const [telemetry, setTelemetry] = useState<TelemetryType>("csv_logs");
   const [routineHours, setRoutineHours] = useState<RoutineHoursType>("5-15");
+
+  // Spec 010 FR-006: listen for quick-request selections from Personal Services cards
+  useEffect(() => {
+    const onSelect = (e: Event) => {
+      const detail = (e as CustomEvent<{ serviceId?: string }>).detail;
+      if (detail?.serviceId && detail.serviceId in tabCopy.serviceOptions) {
+        setPersonalServiceId(detail.serviceId as PersonalServiceId);
+      }
+      setActiveTab("personal");
+      setPersonalStatus("idle");
+      setPersonalError("");
+      requestAnimationFrame(() => {
+        personalContactInputRef.current?.focus();
+      });
+    };
+    window.addEventListener("undr:personal-service-select", onSelect);
+    return () => window.removeEventListener("undr:personal-service-select", onSelect);
+  }, [tabCopy.serviceOptions]);
 
   // Spec 008 FR-002 (review F3): hydrate calculator bridge from sessionStorage
   // (cross-route /calculator -> /#contact) and listen for in-page apply events.
@@ -201,6 +247,63 @@ export default function CtaUnderundre() {
     }
   };
 
+  const handlePersonalSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const contactTrimmed = personalContact.trim();
+    const emailTrimmed = personalEmail.trim();
+    const detailsTrimmed = personalDetails.trim();
+    const districtTrimmed = personalDistrict.trim();
+
+    if (contactTrimmed.length < 3 && emailTrimmed.length === 0) {
+      setPersonalStatus("error");
+      setPersonalError(tabCopy.errorContactMin);
+      return;
+    }
+
+    setPersonalStatus("loading");
+    setPersonalError("");
+
+    const payload = {
+      email: emailTrimmed,
+      contact: contactTrimmed,
+      topic: "personal-service",
+      message: detailsTrimmed,
+      metadata: {
+        serviceId: personalServiceId,
+        channelType: personalChannel,
+        ...(districtTrimmed ? { district: districtTrimmed } : {}),
+        lang,
+        source: "personal-hub-form",
+      },
+    };
+
+    try {
+      abortRef.current?.abort();
+      abortRef.current = new AbortController();
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: abortRef.current.signal,
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setPersonalStatus("success");
+        if (data.fallback === "direct" || data.fallback === "partial") {
+          setPersonalFallback(true);
+        }
+      } else {
+        setPersonalStatus("error");
+        setPersonalError(data.message || tabCopy.errorSubmitFailed);
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setPersonalStatus("error");
+      setPersonalFallback(true);
+      setPersonalError(tabCopy.errorSubmitFailed);
+    }
+  };
+
   return (
     <section id="contact" className="py-20 bg-brand-bg text-slate-900 dark:text-white border-b border-brand-border">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
@@ -210,10 +313,54 @@ export default function CtaUnderundre() {
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
           {t.title}
         </h2>
-        <p className="text-slate-600 dark:text-purple-200/70 max-w-xl mx-auto mb-10 text-sm">
+        <p className="text-slate-600 dark:text-purple-200/70 max-w-xl mx-auto mb-8 text-sm">
           {t.subtitle}
         </p>
 
+        {/* Accessible Dual-Tab Switcher: Track 1 B2B Engineering vs Track 2 Personal & Yerevan */}
+        <div
+          role="tablist"
+          aria-label={tabCopy.tabListLabel}
+          className="inline-flex flex-wrap items-center justify-center gap-2 max-w-xl mx-auto mb-8"
+        >
+          <button
+            id={`${tabsId}-tab-b2b`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "b2b"}
+            aria-controls={`${tabsId}-panel-b2b`}
+            onClick={() => setActiveTab("b2b")}
+            className={`min-h-[44px] px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-orange-500 ${
+              activeTab === "b2b"
+                ? "bg-brand-orange text-white border-brand-orange shadow-sm"
+                : "bg-white dark:bg-[#120524] text-slate-700 dark:text-purple-200 border-slate-300 dark:border-purple-800/50 hover:border-orange-500/60"
+            }`}
+          >
+            {tabCopy.tabB2B}
+          </button>
+          <button
+            id={`${tabsId}-tab-personal`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "personal"}
+            aria-controls={`${tabsId}-panel-personal`}
+            onClick={() => setActiveTab("personal")}
+            className={`min-h-[44px] px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-orange-500 ${
+              activeTab === "personal"
+                ? "bg-brand-orange text-white border-brand-orange shadow-sm"
+                : "bg-white dark:bg-[#120524] text-slate-700 dark:text-purple-200 border-slate-300 dark:border-purple-800/50 hover:border-orange-500/60"
+            }`}
+          >
+            {tabCopy.tabPersonal}
+          </button>
+        </div>
+
+        <div
+          id={`${tabsId}-panel-b2b`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-b2b`}
+          hidden={activeTab !== "b2b"}
+        >
         {status === "success" ? (
           <div className="p-8 bg-brand-surface dark:bg-[#120524] border border-brand-border dark:border-purple-800/40 rounded-2xl text-left max-w-xl mx-auto mb-10 space-y-5 shadow-2xl">
             <div className="flex items-center gap-3">
@@ -535,6 +682,199 @@ export default function CtaUnderundre() {
             </button>
           </form>
         )}
+        </div>
+
+        {/* Track 2 Personal & Yerevan Short Intake Panel */}
+        <div
+          id={`${tabsId}-panel-personal`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-personal`}
+          hidden={activeTab !== "personal"}
+        >
+          {personalStatus === "success" ? (
+            <div className="p-8 bg-brand-surface dark:bg-[#120524] border border-brand-border dark:border-purple-800/40 rounded-2xl text-left max-w-xl mx-auto mb-10 space-y-4 shadow-2xl">
+              <h3 className="text-brand-green font-bold text-lg">
+                {tabCopy.thankYouTitle}
+              </h3>
+              <p className="text-sm text-slate-700 dark:text-purple-200 leading-relaxed">
+                {tabCopy.thankYouDesc}
+              </p>
+              {personalFallback && socialLinks.length > 0 && (
+                <div className="pt-3 border-t border-slate-200 dark:border-purple-900/40 flex flex-wrap gap-2">
+                  {socialLinks.map(({ key, label, url, Icon }) => (
+                    <a
+                      key={key}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 dark:bg-purple-950/60 border border-slate-300 dark:border-purple-800/50 text-slate-800 dark:text-purple-200 text-xs font-semibold hover:border-orange-500/50 transition-colors"
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setPersonalStatus("idle");
+                  setPersonalDetails("");
+                }}
+                className="min-h-[44px] px-4 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-purple-800/50 text-slate-700 dark:text-purple-200 hover:border-orange-500/60 cursor-pointer"
+              >
+                {tabCopy.sendAnotherBtn}
+              </button>
+            </div>
+          ) : (
+            <form
+              onSubmit={handlePersonalSubmit}
+              className="p-6 sm:p-8 bg-brand-surface dark:bg-[#120524] rounded-2xl border border-brand-border dark:border-purple-800/40 text-left max-w-xl mx-auto mb-10 space-y-4 shadow-2xl"
+            >
+              <p className="text-xs text-slate-600 dark:text-purple-200/80 leading-relaxed">
+                {tabCopy.personalIntro}
+              </p>
+
+              {personalStatus === "error" && (
+                <div className="p-3 bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800/50 rounded-lg text-xs text-red-700 dark:text-red-300">
+                  {personalError}
+                </div>
+              )}
+
+              <div>
+                <label
+                  className="block text-xs font-medium text-slate-700 dark:text-purple-200 mb-1"
+                  htmlFor="personal-service-select"
+                >
+                  {tabCopy.serviceLabel}
+                </label>
+                <select
+                  id="personal-service-select"
+                  value={personalServiceId}
+                  onChange={(e) =>
+                    setPersonalServiceId(e.target.value as PersonalServiceId)
+                  }
+                  className="w-full min-h-[44px] px-3.5 py-2.5 bg-white dark:bg-[#090212] border border-slate-300 dark:border-purple-900/50 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-orange"
+                >
+                  {(
+                    Object.entries(tabCopy.serviceOptions) as Array<
+                      [PersonalServiceId, string]
+                    >
+                  ).map(([id, label]) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  className="block text-xs font-medium text-slate-700 dark:text-purple-200 mb-1"
+                  htmlFor="personal-contact-input"
+                >
+                  {tabCopy.contactLabel}
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <select
+                    id="personal-channel-select"
+                    aria-label={tabCopy.channelLabel}
+                    value={personalChannel}
+                    onChange={(e) =>
+                      setPersonalChannel(e.target.value as PersonalChannelType)
+                    }
+                    className="sm:w-1/3 min-h-[44px] px-3 py-2.5 bg-white dark:bg-[#090212] border border-slate-300 dark:border-purple-900/50 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-orange"
+                  >
+                    <option value="telegram">{tabCopy.channels.telegram}</option>
+                    <option value="whatsapp">{tabCopy.channels.whatsapp}</option>
+                    <option value="phone">{tabCopy.channels.phone}</option>
+                    <option value="email">{tabCopy.channels.email}</option>
+                  </select>
+                  <input
+                    ref={personalContactInputRef}
+                    id="personal-contact-input"
+                    type="text"
+                    required
+                    minLength={3}
+                    maxLength={150}
+                    value={personalContact}
+                    onChange={(e) => setPersonalContact(e.target.value)}
+                    placeholder={tabCopy.contactPlaceholders[personalChannel]}
+                    className="sm:w-2/3 min-h-[44px] px-4 py-2.5 bg-white dark:bg-[#090212] border border-slate-300 dark:border-purple-900/50 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-orange"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  className="block text-xs font-medium text-slate-700 dark:text-purple-200 mb-1"
+                  htmlFor="personal-email-input"
+                >
+                  {tabCopy.emailOptionalLabel}
+                </label>
+                <input
+                  id="personal-email-input"
+                  type="email"
+                  maxLength={255}
+                  value={personalEmail}
+                  onChange={(e) => setPersonalEmail(e.target.value)}
+                  placeholder={tabCopy.emailOptionalPlaceholder}
+                  className="w-full min-h-[44px] px-4 py-2.5 bg-white dark:bg-[#090212] border border-slate-300 dark:border-purple-900/50 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-orange"
+                />
+              </div>
+
+              {personalServiceId !== "web-and-tg-bots" && (
+                <div>
+                  <label
+                    className="block text-xs font-medium text-slate-700 dark:text-purple-200 mb-1"
+                    htmlFor="personal-district-input"
+                  >
+                    {tabCopy.districtLabel}
+                  </label>
+                  <input
+                    id="personal-district-input"
+                    type="text"
+                    maxLength={200}
+                    value={personalDistrict}
+                    onChange={(e) => setPersonalDistrict(e.target.value)}
+                    placeholder={tabCopy.districtPlaceholder}
+                    className="w-full min-h-[44px] px-4 py-2.5 bg-white dark:bg-[#090212] border border-slate-300 dark:border-purple-900/50 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-orange"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label
+                  className="block text-xs font-medium text-slate-700 dark:text-purple-200 mb-1"
+                  htmlFor="personal-details-input"
+                >
+                  {tabCopy.detailsLabel}
+                </label>
+                <textarea
+                  id="personal-details-input"
+                  required
+                  minLength={3}
+                  maxLength={2000}
+                  rows={4}
+                  value={personalDetails}
+                  onChange={(e) => setPersonalDetails(e.target.value)}
+                  placeholder={tabCopy.detailsPlaceholder}
+                  className="w-full px-4 py-2.5 bg-white dark:bg-[#090212] border border-slate-300 dark:border-purple-900/50 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-orange"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={personalStatus === "loading"}
+                className="w-full min-h-[44px] py-3.5 px-4 bg-brand-orange hover:bg-orange-600 active:scale-[0.98] disabled:opacity-50 text-white font-bold rounded-lg shadow-lg shadow-orange-950/40 transition-all text-sm cursor-pointer"
+              >
+                {personalStatus === "loading"
+                  ? tabCopy.submittingBtn
+                  : tabCopy.submitBtn}
+              </button>
+            </form>
+          )}
+        </div>
 
         {socialLinks.length > 0 && (
           <div className="pt-6 border-t border-brand-border text-xs text-slate-500 dark:text-purple-300/60">

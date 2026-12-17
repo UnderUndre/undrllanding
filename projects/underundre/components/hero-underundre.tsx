@@ -2,13 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { useLang } from "@/context/lang-context";
-import { getUnderundreCopy } from "../locales";
+import { getPersonalHubCopy, getUnderundreCopy } from "../locales";
 import { getActiveProjectConfig } from "@/lib/project-config";
 import { capturePersona, getPersona } from "@/lib/persona";
 
 export default function HeroUnderundre() {
   const { lang } = useLang();
   const t = getUnderundreCopy(lang).hero;
+  const hubCopy = getPersonalHubCopy(lang);
 
   // Spec 009 FR-005: persona-aware hero copy. Default variant IS the current
   // copy — byte-identity preserved when no valid ?persona is present (NFR-004).
@@ -74,9 +75,19 @@ export default function HeroUnderundre() {
       </div>
 
       {/* Microcopy Under Buttons */}
-      <p className="text-xs text-slate-500 dark:text-purple-300/60 mb-12">
+      <p className="text-xs text-slate-500 dark:text-purple-300/60 mb-4">
         {t.microcopy}
       </p>
+
+      {/* Track 2 Personal Hub quick-jump */}
+      <div className="mb-10">
+        <a
+          href="#services"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-xs sm:text-sm font-semibold text-orange-700 dark:text-orange-400 hover:underline focus-visible:outline-2 focus-visible:outline-orange-400"
+        >
+          {hubCopy.heroJumpLink}
+        </a>
+      </div>
 
       {/* 5 Trust Badges Grid */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto text-left pt-6 border-t border-brand-border">

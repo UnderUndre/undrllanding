@@ -1,16 +1,17 @@
-export type Language = "ru" | "en" | "uk";
+export type Language = "ru" | "en" | "uk" | "hy";
 
 export type TranslationKey = keyof typeof translations["ru"];
 
 /**
- * Single-choke-point resolver for LocalizedText primitives (spec 004 FR-010).
+ * Single-choke-point resolver for LocalizedText primitives (spec 004 FR-010, spec 010 FR-004).
  * Fallback precedence: lang -> en -> ru -> "".
  */
 export function pick(
-  text?: { ru: string; en: string; uk?: string } | null,
+  text?: { ru: string; en: string; uk?: string; hy?: string } | null,
   lang: Language = "ru"
 ): string {
   if (!text) return "";
+  if (lang === "hy") return text.hy || text.en || text.ru || "";
   if (lang === "uk") return text.uk || text.en || text.ru || "";
   if (lang === "en") return text.en || text.ru || "";
   return text.ru || text.en || "";
@@ -30,10 +31,11 @@ const ru = {
     nav_audit: "SpecKit Discovery",
     nav_stack: "FOSS-Стек",
     nav_comparison: "Сравнение",
+    nav_services: "Услуги · Ереван",
     nav_faq: "Вопросы",
     nav_cta_audit: "Discovery за $350",
     footer_uu_tagline:
-      "Инженерное продуктовое бюро — SpecKit Discovery, спецификации OpenAPI и приватные FOSS-системы с нулевыми лицензионными поборами.",
+      "Личный хаб Андрея: продуктовая инженерия (SpecKit Discovery, FOSS-системы без лицензионных поборов) плюс локальные и онлайн-услуги в Ереване.",
     footer_uu_refer:
       "Refer & Save — $50 за клиента",
     footer_uu_prompts:
@@ -41,6 +43,7 @@ const ru = {
     footer_uu_products: "Продукты",
     footer_uu_product0: "Продукт 0: SpecKit Discovery ($350 пилот)",
     footer_uu_product_a: "Спринт А: FOSS-Офис ($3.5k)",
+    footer_uu_services: "Личные и ереванские услуги (сайты/боты, репетитор, ПК, доставка, минивен)",
     footer_uu_custom: "Кастомная разработка — через бриф",
     footer_uu_escrow: "Оплата и Эскроу",
     footer_uu_escrow_upwork: "Upwork Эскроу (5% комиссия)",
@@ -248,10 +251,11 @@ const en = {
     nav_audit: "SpecKit Discovery",
     nav_stack: "FOSS Stack",
     nav_comparison: "Comparison",
+    nav_services: "Services · Yerevan",
     nav_faq: "FAQ",
     nav_cta_audit: "Discovery for $350",
     footer_uu_tagline:
-      "Productized Engineering Bureau — SpecKit Discovery, OpenAPI specifications, and self-hosted FOSS systems shipped with zero seat fees.",
+      "Andrei's Personal Hub: productized engineering (SpecKit Discovery, zero-seat-fee FOSS systems) plus personal online and Yerevan local services.",
     footer_uu_refer:
       "Refer & Save — $50 per client",
     footer_uu_prompts:
@@ -259,6 +263,7 @@ const en = {
     footer_uu_products: "Product Ladder",
     footer_uu_product0: "Product 0: SpecKit Discovery ($350 pilot)",
     footer_uu_product_a: "Sprint A: FOSS Office ($3.5k)",
+    footer_uu_services: "Personal & Yerevan Services (Web/Bots, Tutoring, PC, Courier, Minivan)",
     footer_uu_custom: "Custom Dev — via brief",
     footer_uu_escrow: "Payments & Escrow",
     footer_uu_escrow_upwork: "Upwork Escrow (5% fee)",
@@ -469,6 +474,7 @@ const uk = {
     nav_audit: "SpecKit Discovery",
     nav_stack: "FOSS-Стек",
     nav_comparison: "Порівняння",
+    nav_services: "Послуги · Єреван",
     nav_faq: "Питання",
     nav_cta_audit: "Discovery за $350",
     footer_uu_tagline:
@@ -480,6 +486,7 @@ const uk = {
     footer_uu_products: "Продукти",
     footer_uu_product0: "Продукт 0: SpecKit Discovery ($350 пілот)",
     footer_uu_product_a: "Спринт А: FOSS-Офіс ($3.5k)",
+    footer_uu_services: "Особисті та єреванські послуги",
     footer_uu_custom: "Кастомна розробка — через бриф",
     footer_uu_escrow: "Оплата та Ескроу",
     footer_uu_escrow_upwork: "Upwork Ескроу (5% комісія)",
@@ -550,8 +557,48 @@ const uk = {
     footer_rights: "Всі права захищені.",
   };
 
+const hy = {
+  // Inherit full English dictionary as baseline for B2B engineering fallbacks
+  ...en,
+
+  // Header & Navigation (Armenian UI chrome for underundre Personal Hub)
+  nav_reserve: "Ամրագրել տեղ",
+  nav_pricing: "Սակագներ",
+  nav_features: "Հնարավորություններ",
+  nav_how: "Ինչպես է աշխատում",
+  nav_manifest: "Մանիֆեստ",
+  breadcrumb_home: "Գլխավոր",
+  breadcrumb_econ: "Տնտեսագիտություն և Մանիֆեստ",
+
+  // UnderUndre brand nav/footer in Armenian
+  nav_audit: "SpecKit Discovery",
+  nav_stack: "FOSS ստեկ",
+  nav_comparison: "Համեմատություն",
+  nav_services: "Ծառայություններ · Երևան",
+  nav_faq: "Հարցեր",
+  nav_cta_audit: "Discovery $350-ով",
+  footer_uu_tagline:
+    "Անդրեյի անձնական հաբը․ ինժեներական համակարգեր (SpecKit Discovery, բաց կոդով FOSS լուծումներ) և անձնական ու երևանյան ծառայություններ։",
+  footer_uu_refer: "Խորհուրդ տվեք և ստացեք $50",
+  footer_uu_prompts: "Անվճար հրահանգներ (Prompt Pack)",
+  footer_uu_products: "Ծառայություններ",
+  footer_uu_product0: "SpecKit Discovery ($350 պիլոտ)",
+  footer_uu_product_a: "Սպրինտ A․ FOSS գրասենյակ ($3.5k)",
+  footer_uu_services: "Անձնական և երևանյան ծառայություններ (կայքեր, դասեր, ԱՀ, առաքում, մինիվեն)",
+  footer_uu_custom: "Անհատական մշակում — հայտով",
+  footer_uu_escrow: "Վճարում և երաշխիք",
+  footer_uu_escrow_upwork: "Upwork Escrow (5% միջնորդավճար)",
+  footer_uu_ip: "100% մտավոր սեփականություն հատուկ կոդի համար",
+  footer_uu_nace: "EU NACE 62.01 ստանդարտ",
+  footer_privacy: "Գաղտնիության քաղաքականություն",
+  footer_terms: "Օգտագործման պայմաններ",
+  footer_manifest: "Ինժեներական մանիֆեստ",
+  footer_rights: "Բոլոր իրավունքները պաշտպանված են։",
+};
+
 export const translations = {
   ru,
   en,
   uk,
+  hy,
 };

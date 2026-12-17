@@ -14,6 +14,7 @@ export const LocalizedTextSchema = z.object({
   ru: z.string().min(1),
   en: z.string().min(1),
   uk: z.string().min(1).optional(),
+  hy: z.string().min(1).optional(),
 });
 
 export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
@@ -128,40 +129,57 @@ export const LeadMetadataValueSchema = z.union([
   z.boolean(),
 ]);
 
-export const GenericLeadSubmissionSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .email("Invalid email format")
-    .max(255, "Email exceeds maximum length"),
-  contact: z
-    .string()
-    .trim()
-    .max(150, "Contact handle exceeds maximum length")
-    .optional()
-    .default(""),
-  topic: z
-    .string()
-    .trim()
-    .max(100, "Topic exceeds maximum length")
-    .optional()
-    .default("general"),
-  message: z
-    .string()
-    .trim()
-    .min(3, "Brief must be at least 3 characters")
-    .max(2000, "Brief exceeds maximum length (2000 chars)"),
-  // Bounded flat scalar map (review F7, spec 005 S-07): max 20 keys, key length
-  // ≤ 50 chars, scalar values only — no nested objects/arrays, finite numbers.
-  metadata: z
-    .record(z.string(), LeadMetadataValueSchema)
-    .refine((v) => Object.keys(v).length <= 20, "Metadata exceeds maximum of 20 keys")
-    .refine(
-      (v) => Object.keys(v).every((k) => k.length <= 50),
-      "Metadata keys must not exceed 50 characters"
-    )
-    .optional()
-    .default({}),
-});
+export const GenericLeadSubmissionSchema = z
+  .object({
+    email: z
+      .string()
+      .trim()
+      .max(255, "Email exceeds maximum length")
+      .refine((v) => v === "" || z.string().email().safeParse(v).success, {
+        message: "Invalid email format",
+      })
+      .optional()
+      .default(""),
+    contact: z
+      .string()
+      .trim()
+      .max(150, "Contact handle exceeds maximum length")
+      .optional()
+      .default(""),
+    topic: z
+      .string()
+      .trim()
+      .max(100, "Topic exceeds maximum length")
+      .optional()
+      .default("general"),
+    message: z
+      .string()
+      .trim()
+      .min(3, "Brief must be at least 3 characters")
+      .max(2000, "Brief exceeds maximum length (2000 chars)"),
+    // Bounded flat scalar map (review F7, spec 005 S-07): max 20 keys, key length
+    // ≤ 50 chars, scalar values only — no nested objects/arrays, finite numbers.
+    metadata: z
+      .record(z.string(), LeadMetadataValueSchema)
+      .refine((v) => Object.keys(v).length <= 20, "Metadata exceeds maximum of 20 keys")
+      .refine(
+        (v) => Object.keys(v).every((k) => k.length <= 50),
+        "Metadata keys must not exceed 50 characters"
+      )
+      .optional()
+      .default({}),
+  })
+  .refine(
+    (data) => {
+      if (data.topic === "personal-service") {
+        return data.email.length > 0 || data.contact.trim().length >= 3;
+      }
+      return data.email.length > 0 && z.string().email().safeParse(data.email).success;
+    },
+    {
+      message: "Provide a valid email, or a contact handle (>= 3 chars) for personal services",
+      path: ["contact"],
+    }
+  );
 
 export type GenericLeadSubmission = z.infer<typeof GenericLeadSubmissionSchema>;

@@ -16,6 +16,7 @@ export const underundreBrand: ProjectConfig = {
   hasTeardowns: true,
   hasCalculator: true,
   hasPrompts: true,
+  hasPersonalServices: true,
   personas: [
     {
       id: "owner",
@@ -52,6 +53,7 @@ export const underundreBrand: ProjectConfig = {
       { labelKey: "nav_audit", labelFallback: "Discovery", href: "#audit" },
       { labelKey: "nav_stack", labelFallback: "FOSS Stack", href: "#stack" },
       { labelKey: "nav_pricing", labelFallback: "Pricing", href: "#pricing" },
+      { labelKey: "nav_services", labelFallback: "Services · Yerevan", href: "#services" },
       {
         labelKey: "nav_comparison",
         labelFallback: "Comparison",
@@ -95,6 +97,11 @@ export const underundreBrand: ProjectConfig = {
             href: "#pricing",
           },
           {
+            labelKey: "footer_uu_services",
+            labelFallback: "Personal & Yerevan Services",
+            href: "#services",
+          },
+          {
             labelKey: "footer_uu_custom",
             labelFallback: "Custom Dev — via brief",
             href: "#contact",
@@ -121,5 +128,5 @@ export const underundreBrand: ProjectConfig = {
     showLegalLinks: true,
     showManifestLink: true,
   },
-  supportedLocales: ["ru", "en"],
+  supportedLocales: ["ru", "en", "hy"],
 };

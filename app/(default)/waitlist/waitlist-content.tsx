@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLang } from "@/context/lang-context";
 import { referralMetadata } from "@/lib/referral";
 import { personaMetadata } from "@/lib/persona";
+import { pick } from "@/lib/i18n";
 import { GenericLeadSubmissionSchema } from "@/lib/schemas/content-schema";
 import waitlistJson from "@/projects/undreading/data/waitlist.json";
 
@@ -18,10 +19,6 @@ type Copy = Record<
 >;
 
 const copy = waitlistJson as Copy;
-const pick = (
-  t: { ru: string; en: string; uk?: string },
-  lang: "ru" | "en" | "uk"
-): string => t[lang] || t.en || t.ru;
 
 type Status = "idle" | "loading" | "success" | "error";
 

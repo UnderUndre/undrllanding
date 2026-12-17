@@ -447,6 +447,110 @@ const html = fs.readFileSync(prerendered, "utf-8");
   }
 }
 
+// --- Gate V8: Personal Hub & Yerevan Services (spec 010) --------------------
+{
+  const servicesFile = path.join(repoRoot, "projects", brand, "data", "services.json");
+  const expectedIds = [
+    "web-and-tg-bots",
+    "school-tutoring",
+    "pc-build-diagnostics",
+    "shawarma-masterclass",
+    "moped-grocery-courier",
+    "minivan-moving-loader",
+  ];
+
+  if (brand === "underundre") {
+    let v81ok = false;
+    let v81detail = "";
+    let parsedServices = null;
+
+    if (!fs.existsSync(servicesFile)) {
+      v81detail = "services.json missing for underundre";
+    } else {
+      try {
+        parsedServices = JSON.parse(fs.readFileSync(servicesFile, "utf-8"));
+        const list = parsedServices.services || [];
+        const ids = list.map((s) => s.id);
+        const uniqueIds = new Set(ids);
+        const hasAllIds =
+          list.length === 6 &&
+          uniqueIds.size === 6 &&
+          expectedIds.every((id) => uniqueIds.has(id));
+        const hasTrilingualFields = list.every((s) =>
+          ["title", "subtitle", "badge", "durationOrTurnaround", "prefillMessage"].every(
+            (k) => s[k]?.ru && s[k]?.en && s[k]?.hy,
+          ) &&
+          Array.isArray(s.inclusions) &&
+          s.inclusions.length > 0 &&
+          s.inclusions.every((i) => i.ru && i.en && i.hy) &&
+          Array.isArray(s.rulesAndLimits) &&
+          s.rulesAndLimits.length > 0 &&
+          s.rulesAndLimits.every((r) => r.ru && r.en && r.hy),
+        );
+        const hasTopDisclaimers =
+          Boolean(parsedServices.currencyDisclaimer?.ru && parsedServices.currencyDisclaimer?.en && parsedServices.currencyDisclaimer?.hy) &&
+          Boolean(parsedServices.legalSeparationNote?.ru && parsedServices.legalSeparationNote?.en && parsedServices.legalSeparationNote?.hy) &&
+          Boolean(parsedServices.onlineOnlyNotice?.ru && parsedServices.onlineOnlyNotice?.en && parsedServices.onlineOnlyNotice?.hy);
+        const htmlHasSection = html.includes('id="services"');
+        const htmlHasTitles = list.every((s) => html.includes(s.title.en));
+
+        v81ok = hasAllIds && hasTrilingualFields && hasTopDisclaimers && htmlHasSection && htmlHasTitles;
+        v81detail = `6 unique ids=${hasAllIds}, trilingual=${hasTrilingualFields}, disclaimers=${hasTopDisclaimers}, html#services=${htmlHasSection}, htmlTitles=${htmlHasTitles}`;
+      } catch (err) {
+        v81detail = `JSON error: ${err instanceof Error ? err.message : String(err)}`;
+      }
+    }
+    gate("V8.1-services", v81ok, v81detail);
+
+    // V8.2: Track 2 legal/tax separation notice + JSON-LD hy-AM & OfferCatalog + escaped script check
+    const ldRawMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    const ldParsed = [];
+    let unescapedScriptTag = false;
+    for (const m of ldRawMatches) {
+      if (m[1].includes("<script")) unescapedScriptTag = true;
+      try {
+        ldParsed.push(JSON.parse(m[1].replace(/\\u003c/g, "<")));
+      } catch {
+        // parse errors handled in V4-jsonld
+      }
+    }
+    const websiteBlock = ldParsed.find((b) => b["@type"] === "WebSite");
+    const catalogBlock = ldParsed.find((b) => b["@type"] === "OfferCatalog");
+    const hasHyAm = Array.isArray(websiteBlock?.inLanguage) && websiteBlock.inLanguage.includes("hy-AM");
+    const hasYerevanOffer =
+      Boolean(catalogBlock) &&
+      Array.isArray(catalogBlock.itemListElement) &&
+      catalogBlock.itemListElement.some((o) => o?.itemOffered?.areaServed === "Yerevan, Armenia");
+    const decodedHtml = html.replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
+    const hasLegalSeparationHtml =
+      Boolean(parsedServices?.legalSeparationNote?.en) &&
+      decodedHtml.includes(parsedServices.legalSeparationNote.en);
+
+    gate(
+      "V8.2-legal-and-jsonld",
+      hasHyAm && hasYerevanOffer && hasLegalSeparationHtml && !unescapedScriptTag,
+      `legalSeparationInHtml=${hasLegalSeparationHtml}, hy-AM=${hasHyAm}, OfferCatalog(Yerevan)=${hasYerevanOffer}, unescapedScript=${unescapedScriptTag}`,
+    );
+  } else {
+    // V8.3: Non-underundre brands (undreading) remain isolated from Personal Hub services & hy locale
+    const htmlLower = html.toLowerCase();
+    const leakedHtml =
+      html.includes('id="services"') ||
+      /\b(shawarma|minivan|moped)\b/i.test(htmlLower);
+    const brandTsPath = path.join(repoRoot, "projects", brand, "brand.ts");
+    const brandTs = fs.existsSync(brandTsPath) ? fs.readFileSync(brandTsPath, "utf-8") : "";
+    const hasHyInBrand = /supportedLocales:[^\]]*"hy"/.test(brandTs);
+    const hasFlagInBrand = /hasPersonalServices:\s*true/.test(brandTs);
+    const servicesJsonExists = fs.existsSync(servicesFile);
+
+    gate(
+      "V8.3-brand-isolation",
+      !leakedHtml && !hasHyInBrand && !hasFlagInBrand && !servicesJsonExists,
+      `isolated for ${brand}: leakedHtml=${leakedHtml}, hyLocale=${hasHyInBrand}, flag=${hasFlagInBrand}, servicesJson=${servicesJsonExists}`,
+    );
+  }
+}
+
 // --- Report ----------------------------------------------------------------
 const failed = results.filter((r) => !r.ok);
 console.log(`\nverify-gates: ${results.length - failed.length}/${results.length} gates passed (brand: ${brand})`);

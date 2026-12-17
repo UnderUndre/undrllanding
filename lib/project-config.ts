@@ -89,6 +89,8 @@ export interface ProjectConfig {
   personas?: PersonaVariant[];
   /** Standalone /calculator route enabled (spec 008 FR-009) */
   hasCalculator?: boolean;
+  /** Personal Hub & Yerevan Services section enabled (spec 010 FR-001/FR-008) */
+  hasPersonalServices?: boolean;
   /** Author name for schemaType "Book" (spec 006 FR-006, publishing brands) */
   bookAuthor?: string;
   /** Optional fallback — preferred source is projects/<slug>/data/legal.json */

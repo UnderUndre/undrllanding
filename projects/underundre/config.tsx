@@ -7,8 +7,9 @@ import VibeCodingWarning from "./components/vibe-coding-warning";
 import FaqSection from "./components/faq-section";
 import CtaUnderundre from "./components/cta-underundre";
 import TaglineRevealSection from "./components/tagline-reveal";
+import PersonalServicesSection from "./components/personal-services-section";
 import CalculatorSection from "@/app/(default)/calculator/calculator-section";
-import { HomeJsonLd, FaqJsonLd } from "@/lib/seo/json-ld";
+import { HomeJsonLd, FaqJsonLd, ServicesJsonLd } from "@/lib/seo/json-ld";
 
 // ForkServiceLine stays available for v2 re-enable once the undreseller
 // engine passes release verification; it is intentionally not exported here.
@@ -44,6 +45,7 @@ export function UnderundreHome() {
       <LoomDemo />
       <CalculatorSection mode="homepage" />
       <Pricing />
+      <PersonalServicesSection />
       {/* ForkServiceLine & Sprint B SKU hidden in v1: undreseller engine not release-ready yet.
           Re-enable in v2 by restoring <ForkServiceLine /> and the third pricing card. */}
       <Opsec />
@@ -51,6 +53,7 @@ export function UnderundreHome() {
       <VibeWarning />
       <FAQ />
       <FaqJsonLd slug={underundreProject.slug} />
+      <ServicesJsonLd slug={underundreProject.slug} />
       <CTA />
     </main>
   );
